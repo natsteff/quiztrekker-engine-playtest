@@ -1,3 +1,4 @@
+import {startTheme} from './theme.js';
 import {questionBody,questionLayout,revealQuestionResult} from './question-layout.js';
 import {createPlayMenu} from './play-menu.js';
 import {startSharing} from './sharing.js';
@@ -28,6 +29,7 @@ document.addEventListener('pointerdown',()=>document.body.classList.remove('keyb
 const $ = id=>document.getElementById(id);
 const kioskMode=kioskRequested(location.search);document.body.classList.toggle('kiosk',kioskMode);
 let storage;try{storage=window.localStorage;}catch{}
+startTheme(document.documentElement, $('appearanceTheme'), storage);
 const allLocations=[...baseStates,...extraLocations],facts=mergeFacts(baseFacts,extraFacts);
 let geography=readGeography(storage),states=selectedLocations(baseStates,extraLocations,geography);
 const progress=load(storage);

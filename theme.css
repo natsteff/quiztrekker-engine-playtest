@@ -1,0 +1,71 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-bg: #0a0c20;
+  --theme-panel: #171a36;
+  --theme-control: #232445;
+  --theme-edge: #716d99;
+  --theme-text: #f8f5ff;
+  --theme-muted: #c6c1df;
+  --theme-violet: #ccb9ff;
+  --theme-gold: #ffda72;
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+[data-theme="dark"] body {
+  background: radial-gradient(ellipse at 50% 0%, #292052, transparent 39rem), var(--theme-bg);
+  color: var(--theme-text);
+}
+[data-theme="dark"] :is(a, .intro em) { color: var(--theme-violet); }
+[data-theme="dark"] :is(.local, .cycle-count, footer) { color: var(--theme-muted); }
+
+[data-theme="dark"] :is(
+  .play, aside, dialog, .save-tools, .card, .state-label, .navigation,
+  .modal-heading, .fact-tile, .tip, .challenge-head, .game-question,
+  .question-round, .game-results, .timeline-answers, .timeline-list li,
+  .neighbor-gallery figure, .welcome-install, .welcome-actions,
+  .controller-help, .update-overlay > div, .credits-page article
+) {
+  background: var(--theme-panel);
+  color: var(--theme-text);
+  border-color: var(--theme-edge);
+}
+
+[data-theme="dark"] :is(
+  button, select, input:not([type="checkbox"], [type="radio"]),
+  .choices button, .duel > button.duel-card, .duel > .duel-card,
+  .tabs button, .learn-view-toggle button[aria-pressed="false"], .cycle-count
+) {
+  background: var(--theme-control);
+  color: var(--theme-text);
+  border-color: var(--theme-edge);
+  box-shadow: none;
+}
+
+[data-theme="dark"] :is(
+  .primary, .next, .tabs button[aria-pressed="true"],
+  .learn-view-toggle button[aria-pressed="true"], .all-neighbors button[aria-pressed="true"],
+  .favorite-star[aria-pressed="true"]
+) {
+  background: var(--theme-violet);
+  color: #1b1037;
+}
+[data-theme="dark"] :is(.section-line, .passport, #counter, aside > .eyebrow, .pick-number) {
+  background: var(--theme-control);
+  color: var(--theme-gold);
+  border-color: var(--theme-edge);
+}
+
+[data-theme="dark"] :is(.choices, .duel, .all-neighbors) button.correct,
+[data-theme="dark"] body .feedback.result-correct {
+  background: #153d39;
+  border-color: #75d6b9;
+  color: var(--theme-text);
+}
+[data-theme="dark"] :is(.choices, .duel, .all-neighbors) button.wrong,
+[data-theme="dark"] body .feedback.result-wrong {
+  background: #492640;
+  border-color: #f1a8bc;
+  color: var(--theme-text);
+}
+[data-theme="dark"] :focus-visible { outline-color: var(--theme-gold); }
