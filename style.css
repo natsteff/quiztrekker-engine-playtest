@@ -1,0 +1,59 @@
+:root {
+  color-scheme: light;
+  font-family: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --background: #dff5ff;
+  --panel: #fff;
+  --text: #102b65;
+  --edge: #102b65;
+  --button: #ffce18;
+  --button-text: #102b65;
+  --focus: #075abd;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0c20;
+  --panel: #171a36;
+  --text: #f8f5ff;
+  --edge: #8276a6;
+  --button: #ccb9ff;
+  --button-text: #1b1037;
+  --focus: #ffda72;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+main { max-width: 42rem; margin: auto; padding: 1rem; }
+header, .controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+h1 { font-size: clamp(1.35rem, 5vw, 2rem); }
+h2 { font-size: clamp(1.2rem, 4vw, 1.6rem); }
+section, dialog {
+  color: var(--text);
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+button, select {
+  font: inherit;
+  min-height: 46px;
+  border: 2px solid var(--edge);
+  border-radius: .75rem;
+  padding: .5rem .75rem;
+  max-width: 100%;
+}
+button {
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--edge);
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.answers { display: grid; gap: .75rem; }
+dialog form { margin-top: 1rem; }
+figure { margin: 1rem 0; }
+img { display: block; max-width: 100%; }
